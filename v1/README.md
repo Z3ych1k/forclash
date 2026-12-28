@@ -24,3 +24,17 @@ ruleset=🦋 Muse,[]DOMAIN,agent.example.net
 ## 范围
 
 常用域名精选，非完整服务清单。共享域名按服务商归组，不保证所有客户端请求同出口。国内补充列表来自 [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/ChinaDomain.list)，会随上游更新。CN IP 匹配使用本地 GeoIP 数据且不主动触发解析。私有地址直连不授予网络权限。未收录的国内域名可能走代理，按连接记录补充。配置不能保证 DNS 或 IPv6 接管。
+
+## 国内应用合集
+
+[ChinaApps.list](rules/ChinaApps.list) 使用 Subconverter 的 DOMAIN 和 DOMAIN-SUFFIX 格式，归入 🇨🇳 国内，默认 DIRECT。顺序为自定义规则、局域网和专用分组、国内基础域名与应用合集、ACL4SSR、GEOIP CN、未匹配。上方专用分组仍优先。
+
+- 音乐和听书覆盖 QQ 音乐、网易云音乐、酷狗、酷我、汽水、喜马拉雅、懒人听书、蜻蜓 FM、荔枝和小宇宙等。
+- 网文和视频覆盖番茄、七猫、阅文、书旗、红果、抖音、快手、优酷及微信相关域名。视频号常用的 channels.weixin.qq.com、finder.video.qq.com 和 qpic.cn 已由 qq.com 和 cn 后缀覆盖。
+- 手机与生活服务覆盖 OPPO、HeyTap、vivo、iQOO、小米、华为、荣耀、阿里、京东、美团和拼多多等。共用 CDN 可能承载不同业务，遇到例外可在顶部自定义区按完整域名指定出口。
+
+更新订阅后，在生成的 YAML 中搜索 xmcdn.com、novelfm.com、heytap.com 和 vivo.com，确认目标为 🇨🇳 国内。如果都没有，请检查转换后端拉取列表的日志和缓存。域名列表不会更改 AdGuard Home 或 OpenClash DNS 上游。
+
+### 维护来源
+
+应用规则从 [V2Fly domain-list-community](https://github.com/v2fly/domain-list-community/tree/5343d81a067f804973486eb9986977b298959363/data) 的国内应用分类与厂商文件递归提取，保留 [MIT 授权](rules/LICENSE-v2fly)。在本仓库根目录执行 `python3 v1/rules/build.py /path/to/domain-list-community` 可重建。检查差异后再发布。跳过部分国际业务、广告追踪标记和大型云平台分类，过滤只作用于新增列表。手工补充的五个域名参考 [ChinaMax](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Clash/ChinaMax)，直接写在模板中。
