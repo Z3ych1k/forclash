@@ -6,7 +6,7 @@
 
 1. 备份原订阅设置和可用配置，复制一份订阅使用不同文件名。保留原订阅地址与转换后端，只替换自定义模板 URL。
 2. 使用 https://raw.githubusercontent.com/Z3ych1k/forclash/main/v1/OpenClash.ini 。更新副本，检查转换日志。确认生成的规则含 muse.ai、国内列表、末尾 MATCH 指向未匹配后，再启用副本。
-3. 在所有-手动中选一个可用节点，国外默认引用它。Muse、ChatGPT、Gemini 等可分别指定出口。地区自动组依赖节点名称，空组请改选手动。检查历史保存的策略选择。Apple、Microsoft、BiliBili 和国内默认直连。未匹配默认跟随国外。检测站没有特殊豁免。
+3. 在所有-手动中选一个可用节点，国外默认引用它。Muse、ChatGPT、Gemini 等可分别指定出口。地区自动组依赖节点名称，空组请改选手动。检查历史保存的策略选择。Apple、Microsoft、BiliBili 和国内默认直连。🐟 未匹配默认跟随 🌍 国外，也可单独选 DIRECT。图标是组名的一部分，复制组名时请保留图标及空格。升级后请重新核对各组选择。检测站没有特殊豁免。
 4. 重新打开应用，在连接页核对域名、规则、策略链和最终节点。若转换失败或异常，切回原配置。不要把真实订阅提交到公共转换站。
 
 ## 自己添加域名
@@ -15,8 +15,8 @@
 
 ```ini
 ruleset=DIRECT,[]DOMAIN,files.example.org
-ruleset=国外,[]DOMAIN-SUFFIX,example.org
-ruleset=Muse,[]DOMAIN,agent.example.net
+ruleset=🌍 国外,[]DOMAIN-SUFFIX,example.org
+ruleset=🦋 Muse,[]DOMAIN,agent.example.net
 ```
 
 从上到下首次命中。第一行只让 files.example.org 直连，第二行让 example.org 和其他子域走国外，第三行指定 Muse。不要带协议、路径、端口或星号。行首分号表示禁用。组名须完全一致。仓库公开，私人域名、内网例外、密钥和订阅地址请留在本地。
