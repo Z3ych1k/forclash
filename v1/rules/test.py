@@ -30,6 +30,9 @@ kuaishou.com youku.com alicdn.com heytap.com coloros.com oppo.com vivo.com
 iqoo.com jd.com meituan.com""".split()
 for host in hosts:
     assert match(host) == '🇨🇳 国内', host
+for host in 'hatch.metaaivm.com hatch-api.meta.ai api.meta.ai'.split():
+    assert match(host) == '🦋 Muse', host
+assert match('other.metaaivm.com') != '🦋 Muse'
 for host in 'muse.ai chatgpt.com tiktok.com bilibili.com apple.com microsoft.com'.split():
     assert match(host) not in (None, '🇨🇳 国内'), host
 for host in 'larksuite.com aliexpress.com webnovel.com'.split():
