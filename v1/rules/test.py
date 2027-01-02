@@ -30,9 +30,45 @@ kuaishou.com youku.com alicdn.com heytap.com coloros.com oppo.com vivo.com
 iqoo.com jd.com meituan.com""".split()
 for host in hosts:
     assert match(host) == '🇨🇳 国内', host
-for host in 'hatch.metaaivm.com hatch-api.meta.ai api.meta.ai'.split():
+for host in (
+    'metaaivm.com',
+    'metaaiusercontent.com',
+    'ecto1usercontent.com',
+    'auth.meta.com',
+    'meta.graph.meta.com',
+    'hatch.metaaivm.com',
+    'vm-123.metaaivm.com',
+    'hatch-api.meta.ai',
+    'api.meta.ai',
+    'cdn.metaaivm.com',
+    'cdn.metaaiusercontent.com',
+    'cdn.ecto1usercontent.com',
+):
     assert match(host) == '🦋 Muse', host
-assert match('other.metaaivm.com') != '🦋 Muse'
+for host in (
+    'oaistatsig.com',
+    'cdn.openaimerge.com',
+    'files.oaiusercontent.com',
+    'ws.chatgpt.com',
+    'cdn.oaistatsig.com',
+):
+    assert match(host) == '🤖 ChatGPT', host
+for host in (
+    'aicode.googleapis.com',
+    'businessaicode.googleapis.com',
+    'businessaicode.us.rep.googleapis.com',
+    'businessaicode.eu.rep.googleapis.com',
+    'antigravity-hub-auto-updater-974169037036.us-central1.run.app',
+    'cloudcode-pa.googleapis.com',
+    'daily-cloudcode-pa.googleapis.com',
+    'generativelanguage.googleapis.com',
+    'aiplatform.googleapis.com',
+):
+    assert match(host) == '✨ Gemini', host
+assert match('notmetaaivm.com') != '🦋 Muse'
+assert match('other.run.app') != '✨ Gemini'
+assert match('storage.googleapis.com') == '🔍 Google'
+assert match('graph.facebook.com') == '📘 Facebook'
 for host in 'muse.ai chatgpt.com tiktok.com bilibili.com apple.com microsoft.com'.split():
     assert match(host) not in (None, '🇨🇳 国内'), host
 for host in 'larksuite.com aliexpress.com webnovel.com'.split():
